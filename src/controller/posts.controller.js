@@ -16,7 +16,16 @@ const getAllPosts = (req, res) => {
   });
 };
 
+// New function to get a single post by ID
+const getPostById = (req, res) => {
+  const postId = req.params.postId;
+  res.status(200).json({
+    message: `Fetching data for post with ID: ${postId}`
+  });
+};
+
 // We export the function in an object so we can easily add more functions later.
 module.exports = {
   getAllPosts,
+  getPostById,
 };
